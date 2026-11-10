@@ -8,24 +8,23 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('posicions', function (Blueprint $table) {
+        Schema::create('posiciones', function (Blueprint $table) {
             $table->id();
             $table->foreignId('torneo_id')->constrained('torneos')->onDelete('cascade');
             $table->foreignId('equipo_id')->constrained('equipos')->onDelete('cascade');
-            $table->integer('partidos_jugados')->default(0);
-            $table->integer('ganados')->default(0);
-            $table->integer('empatados')->default(0);
-            $table->integer('perdidos')->default(0);
-            $table->integer('goles_favor')->default(0);
-            $table->integer('goles_contra')->default(0);
-            $table->integer('diferencia_goles')->default(0);
-            $table->integer('puntos')->default(0);
+            $table->integer('PJ')->default(0);
+            $table->integer('PG')->default(0);
+            $table->integer('PE')->default(0);
+            $table->integer('PP')->default(0);
+            $table->integer('GF')->default(0);
+            $table->integer('GC')->default(0);
+            $table->integer('PTS')->default(0);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('posicions');
+        Schema::dropIfExists('posiciones');
     }
 };
