@@ -6,19 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
+public function up(): void
     {
-        Schema::create('equipos', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('torneo_id')->constrained('torneos')->onDelete('cascade');
-            $table->string('nombre');
-            $table->string('grupo')->nullable();
-            $table->timestamps();
-        });
+    Schema::create('equipos', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('torneo_id')->constrained('torneos')->onDelete('cascade');
+        $table->string('nombre');
+        $table->string('delegado');
+        $table->timestamps();
+    });
     }
 
-    public function down(): void
-    {
-        Schema::dropIfExists('equipos');
-    }
+public function down(): void
+{
+    Schema::dropIfExists('equipos');
+}
 };
