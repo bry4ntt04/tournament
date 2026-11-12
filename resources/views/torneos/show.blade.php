@@ -28,6 +28,31 @@
             <p>Todavía no hay equipos inscritos.</p>
         @endforelse
 
+        @if(auth()->user()->role == 'cliente')
+            <h3 class="font-bold mt-4">Inscribir mi equipo</h3>
+
+            @if($errors->any())
+                <div style="color: red;">
+                    @foreach($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <form action="{{ route('cliente.inscribir', $torneo->id) }}" method="POST">
+                @csrf
+                <p>
+                    <label>Nombre del equipo:</label><br>
+                    <input type="text" name="nombre" value="{{ old('nombre') }}" class="border">
+                </p>
+                <p>
+                    <label>Nombre del delegado:</label><br>
+                    <input type="text" name="delegado" value="{{ old('delegado') }}" class="border">
+                </p>
+                <button type="submit" class="border px-2">Inscribir equipo</button>
+            </form>
+        @endif
+
         <h3 class="font-bold mt-4">Partidos</h3>
         @forelse($torneo->partidos as $partido)
             <p>{{ $partido->local->nombre }} {{ $partido->goles_local }} - {{ $partido->goles_visita }} {{ $partido->visita->nombre }} ({{ $partido->estado }})</p>

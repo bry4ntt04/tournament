@@ -34,11 +34,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 });
 
 // CLIENTE Vistas
-// CLIENTE Vistas
 Route::middleware(['auth'])->prefix('cliente')->name('cliente.')->group(function () {
     Route::get('/dashboard', [ClienteController::class, 'dashboard'])->name('dashboard');
 });
-
+Route::post('/torneos/{torneoId}/inscribir', [ClienteController::class, 'inscribir'])->name('inscribir');
 Route::middleware('auth')->group(function () {
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
