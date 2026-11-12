@@ -13,6 +13,7 @@ class Equipo extends Model
 
     protected $fillable = [
         'torneo_id',
+        'user_id',
         'nombre',
         'delegado'
     ];
@@ -20,6 +21,11 @@ class Equipo extends Model
     public function torneo()
     {
         return $this->belongsTo(Torneo::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function partidosLocal()
