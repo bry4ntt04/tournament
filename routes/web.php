@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TorneoController;
 use App\Http\Controllers\EquipoController;
@@ -33,14 +34,9 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 });
 
 // CLIENTE Vistas
+// CLIENTE Vistas
 Route::middleware(['auth'])->prefix('cliente')->name('cliente.')->group(function () {
-    Route::get('/dashboard', function () {
-        if (auth()->user()->role !== 'cliente') {
-            abort(403, 'Acceso denegado.');
-        }
-        $misInscripciones = [['id' => 1, 'torneo' => 'Torneo Relámpago UDH', 'estado' => 'Inscrito']];
-        return view('cliente.dashboard', compact('misInscripciones'));
-    })->name('dashboard');
+    Route::get('/dashboard', [ClienteController::class, 'dashboard'])->name('dashboard');
 });
 
 Route::middleware('auth')->group(function () {
