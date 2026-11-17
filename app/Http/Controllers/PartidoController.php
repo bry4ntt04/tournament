@@ -9,6 +9,8 @@ use App\Models\Posicion;
 
 class PartidoController extends Controller
 {
+    /*1.Genera el fixture (todos contra todos) de un torneo.
+    2.Retorna: redirección con mensaje de éxito o de error.*/
     public function generarFixture($torneoId)
     {
         $torneo = Torneo::with('equipos')->findOrFail($torneoId);
@@ -20,27 +22,46 @@ class PartidoController extends Controller
 
         Partido::where('torneo_id', $torneoId)->delete();
 
-        // Algoritmo Round-Robin simple
-        for ($i = 0; $i < count($equipos); $i++) {
-            for ($j = $i + 1; $j < count($equipos); $j++) {
-                Partido::create([
-                    'torneo_id' => $torneoId,
-                    'equipo_local_id' => $equipos[$i]->id,
-                    'equipo_visita_id' => $equipos[$j]->id,
-                    'goles_local' => 0,
-                    'goles_visita' => 0,
-                    'estado' => 'Programado'
-                ]);
+    // Algoritmo Round-Robin simple
+    for ($i = 0; $i < count($equipos); $i++) {
+    for ($j = $i + 1; $j < count($equipos); $j++) {
+        Partido::create([
+            'torneo_id' => $torneoId,
+            'equipo_local_id' => $equipos[$i]->id,
+            'equipo_visita_id' => $equipos[$j]->id,
+            'goles_local' => 0,
+            'goles_visita' => 0,
+            'estado' => 'Programado']);
             }
         }
 
-        return redirect()->back()->with('success', '¡Fixture generado automáticamente con éxito!');
+    // El torneo pasa a "En curso" y ya no acepta inscripciones
+    $torneo->update(['estado' => 'En curso']);
+
+    return redirect()->back()->with('success', '¡Fixture generado automáticamente con éxito!');
     }
 
+    /*
+    1Guarda el resultado de un partido y recalcula la tabla de posiciones.
+    2Parámetros: $request (goles_local y goles_visita) y $id del partido.
+    3Retorna: redirección con mensaje de éxito.
+     */
     public function actualizarResultado(Request $request, $id)
     {
+        $request->validate([
+            'goles_local' => 'required|integer|min:0',
+            'goles_visita' => 'required|integer|min:0',
+        ], [
+            'goles_local.required' => 'Escribe los goles del equipo local.',
+            'goles_visita.required' => 'Escribe los goles del equipo visitante.',
+            'goles_local.integer' => 'Los goles deben ser un número entero.',
+            'goles_visita.integer' => 'Los goles deben ser un número entero.',
+            'goles_local.min' => 'Los goles no pueden ser negativos.',
+            'goles_visita.min' => 'Los goles no pueden ser negativos.',
+        ]);
+
         $partido = Partido::findOrFail($id);
-        
+
         $partido->update([
             'goles_local' => $request->goles_local,
             'goles_visita' => $request->goles_visita,
@@ -52,6 +73,9 @@ class PartidoController extends Controller
         return redirect()->back()->with('success', '¡Resultado guardado y tabla de posiciones actualizada!');
     }
 
+    /*
+    1Recalcula la tabla de posiciones de un torneo con los partidos finalizados, parámetro: $torneoId del torneo.
+    */
     private function recalcularTabla($torneoId)
     {
         Posicion::where('torneo_id', $torneoId)->update([
