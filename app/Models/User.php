@@ -14,13 +14,11 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+    /* @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
+    /*
+    Get the attributes that should be cast. @return array<string, string>
      */
     protected function casts(): array
     {
@@ -28,5 +26,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /*
+    1Equipos que inscribió este usuario.
+    2Retorna: la relación con los equipos del usuario.
+     */
+    public function equipos()
+    {
+        return $this->hasMany(Equipo::class);
     }
 }

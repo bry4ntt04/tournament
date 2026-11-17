@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            
+
             @if(session('success'))
                 <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
                     {{ session('success') }}
@@ -16,10 +16,10 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 mb-6">
                 <h3 class="text-lg font-bold text-gray-800 mb-4">Torneos Activos</h3>
-                
+                <p class="mb-4"><a href="{{ route('cliente.inscripciones') }}" class="underline text-blue-600">Mis inscripciones</a></p>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    @php $torneosDisponibles = \App\Models\Torneo::all(); @endphp
-                    @forelse($torneosDisponibles as $torneo)
+                    @forelse($torneos as $torneo)
                         <div class="border p-4 rounded-lg shadow-sm flex flex-col justify-between">
                             <div>
                                 <h4 class="font-bold text-lg text-blue-600">{{ $torneo->nombre }}</h4>
