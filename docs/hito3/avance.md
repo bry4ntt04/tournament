@@ -15,5 +15,3 @@
 | Editar y eliminar torneos | 5% | 0% | 0% | Pendiente |
 | Reportes | 5% | 0% | 0% | Pendiente |
 | **Total** | **100%** | | **Avance: 80%** | |
-
-Nota: si alguna funcionalidad no pasó su prueba, se baja su cumplimiento y se recalcula el total.
